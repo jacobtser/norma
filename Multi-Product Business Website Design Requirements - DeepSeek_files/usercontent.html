@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)https://run-html-chat.deepseeksvc.com/usercontent/usercontent.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+  </head>
+  <body data-new-gr-c-s-check-loaded="14.1255.0" data-gr-ext-installed="">
+    <div style="
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        width: 100%;
+      ">
+      ...
+    </div>
+    <script>
+      var trustedOrigin = [
+        'https://chat-dev.deepseek.com',
+        'https://chat-test.deepseek.com',
+        'https://chat.deepseek.com',
+      ]
+      window.addEventListener('message', (e) => {
+        if (!trustedOrigin.includes(e.origin)) {
+          return
+        }
+        const keys = Object.keys(e.data)
+        if (keys.length !== 1) return
+        if (!e.data.__deepseekCodeBlock) return
+        document.open()
+        document.write(e.data.__deepseekCodeBlock)
+        document.close()
+        const style = document.createElement('style')
+        style.textContent = 'body { margin: 0; }'
+        const firstStyle = document.head.querySelector('style')
+        if (firstStyle) {
+          document.head.insertBefore(style, firstStyle)
+        } else {
+          document.head.appendChild(style)
+        }
+      })
+      window.addEventListener('load', () => {
+        window.parent.postMessage({ pageLoaded: true }, '*')
+      })
+    </script>
+  
+
+</body><grammarly-desktop-integration data-grammarly-shadow-root="true"><template shadowrootmode="open"><style>
+      div.grammarly-desktop-integration {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+        -moz-user-select: none;
+        -webkit-user-select: none;
+        -ms-user-select:none;
+        user-select:none;
+      }
+
+      div.grammarly-desktop-integration:before {
+        content: attr(data-content);
+      }
+    </style><div aria-label="grammarly-integration" role="group" tabindex="-1" class="grammarly-desktop-integration" data-content="{&quot;mode&quot;:&quot;limited&quot;,&quot;isActive&quot;:false,&quot;isUserDisabled&quot;:false}"></div></template></grammarly-desktop-integration></html>

@@ -51,13 +51,12 @@ const orderSchema = new mongoose.Schema({
 });
 
 // Generate order number before saving
-orderSchema.pre('save', async function(next) {
+orderSchema.pre('save', async function() {
   if (this.isNew) {
     const timestamp = Date.now();
     const random = Math.floor(Math.random() * 1000);
     this.orderNumber = `ORD-${timestamp}-${random}`;
   }
-  next();
 });
 
 module.exports = mongoose.model('Order', orderSchema);
